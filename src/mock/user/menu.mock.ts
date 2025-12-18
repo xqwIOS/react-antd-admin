@@ -15,7 +15,7 @@ const mockMenuList: MenuList = [
   {
     code: 'documentation',
     label: {
-      zh_CN: '文档',
+      zh_CN: '设备管理',
       en_US: 'Documentation',
     },
     icon: 'documentation',
@@ -24,7 +24,7 @@ const mockMenuList: MenuList = [
   {
     code: 'guide',
     label: {
-      zh_CN: '引导',
+      zh_CN: '订单管理',
       en_US: 'Guide',
     },
     icon: 'guide',

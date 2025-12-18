@@ -13,8 +13,8 @@ import { formatSearch } from '@/utils/formatSearch';
 import { loginAsync } from '../../stores/user.action';
 
 const initialValues: LoginParams = {
-  username: 'guest',
-  password: 'guest',
+  username: 'admin',
+  password: 'xqw12345',
   // remember: true
 };
 
@@ -39,7 +39,7 @@ const LoginForm: FC = () => {
   return (
     <div className="login-page" style={{ backgroundColor: token.colorBgContainer }}>
       <Form<LoginParams> onFinish={onFinished} className="login-page-form" initialValues={initialValues}>
-        <h2>REACT ANTD ADMIN</h2>
+        <h2>挖机租售管理系统</h2>
         <Form.Item
           name="username"
           rules={[

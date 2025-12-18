@@ -1,3 +1,4 @@
+import type { EnumItem } from '@/api/common';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
 import { createSlice } from '@reduxjs/toolkit';
@@ -5,6 +6,7 @@ import { createSlice } from '@reduxjs/toolkit';
 interface State {
   theme: 'light' | 'dark';
   loading: boolean;
+  enumList: EnumItem[];
 }
 
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -13,6 +15,7 @@ const userTheme = localStorage.getItem('theme') as State['theme'];
 const initialState: State = {
   theme: userTheme || systemTheme,
   loading: false,
+  enumList: [],
 };
 
 const globalSlice = createSlice({

@@ -10,12 +10,12 @@ export const loginAsync = createAsyncAction<LoginParams, boolean>(payload => {
     const { result, status } = await apiLogin(payload);
 
     if (status) {
-      localStorage.setItem('t', result.token);
-      localStorage.setItem('username', result.username);
+      localStorage.setItem('token', result.access_token);
+      localStorage.setItem('username', result.user.username);
       dispatch(
         setUserItem({
           logged: true,
-          username: result.username,
+          username: result.user.username,
         }),
       );
 
@@ -28,7 +28,7 @@ export const loginAsync = createAsyncAction<LoginParams, boolean>(payload => {
 
 export const logoutAsync = () => {
   return async (dispatch: Dispatch) => {
-    const { status } = await apiLogout({ token: localStorage.getItem('t')! });
+    const { status } = await apiLogout({ token: localStorage.getItem('token')! });
 
     if (status) {
       localStorage.clear();

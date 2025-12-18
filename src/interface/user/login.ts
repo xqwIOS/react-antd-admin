@@ -10,8 +10,13 @@ export interface LoginParams {
 
 export interface LoginResult {
   /** auth token */
-  token: string;
-  username: string;
+  access_token: string;
+  user: {
+    id: number;
+    username: string;
+    email: string;
+    isActive: boolean;
+  };
   role: Role;
 }
 

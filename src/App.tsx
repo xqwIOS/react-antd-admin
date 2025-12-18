@@ -4,13 +4,14 @@ import { ConfigProvider, Spin, theme as antdTheme } from 'antd';
 import enUS from 'antd/es/locale/en_US';
 import zhCN from 'antd/es/locale/zh_CN';
 import dayjs from 'dayjs';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useCallback, useEffect } from 'react';
 import { IntlProvider } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { HistoryRouter, history } from '@/routes/history';
+import { history, HistoryRouter } from '@/routes/history';
 
-import { LocaleFormatter, localeConfig } from './locales';
+import { getEnumListApi } from './api/common';
+import { localeConfig, LocaleFormatter } from './locales';
 import RenderRouter from './routes';
 import { setGlobalState } from './stores/global.store';
 
@@ -18,6 +19,8 @@ const App: React.FC = () => {
   const { locale } = useSelector(state => state.user);
   const { theme, loading } = useSelector(state => state.global);
   const dispatch = useDispatch();
+
+  dayjs.locale('zh-cn');
 
   const setTheme = (dark = true) => {
     dispatch(
@@ -53,6 +56,23 @@ const App: React.FC = () => {
     }
   }, [locale]);
 
+  const getEnumList = useCallback(async () => {
+    try {
+      const { status, result } = await getEnumListApi();
+
+      if (status) {
+        dispatch(setGlobalState({ enumList: result }));
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    console.log('APP mounted');
+    getEnumList();
+  }, []);
+
   /**
    * handler function that passes locale
    * information to ConfigProvider for
@@ -71,7 +91,7 @@ const App: React.FC = () => {
       locale={getAntdLocale()}
       componentSize="middle"
       theme={{
-        token: { colorPrimary: '#13c2c2' },
+        token: {},
         algorithm: theme === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
       }}
     >

@@ -58,9 +58,9 @@ const TalbePage: FC = () => {
   return (
     <div className="aaa">
       <MyTable<ColumnType> dataSource={data} rowKey={record => record.key} height="100%">
-        <ColumnGroup title="Name">
-          <Column title="First Name" dataIndex="firstName" key="firstName" />
-          <Column title="Last Name" dataIndex="lastName" key="lastName" />
+        <ColumnGroup title="品牌">
+          <Column title="名称" dataIndex="firstName" key="firstName" />
+          <Column title="型号" dataIndex="lastName" key="lastName" />
         </ColumnGroup>
         <Column title="Age" dataIndex="age" key="age" />
         <Column title="Address" dataIndex="address" key="address" />
